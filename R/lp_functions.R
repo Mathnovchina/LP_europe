@@ -85,24 +85,67 @@ lp <- function(d, lhs, x, m, keep = x[1], H = 4)
   rbindlist(lapply(0:H, function(h) cbind(h = h, xtscc(d, paste0(lhs, h), x, m, keep))))
 
 # ---------------------------------------------------------------------------
+# Variables for the new baseline: exact changes scaled by lagged GDP, cumulated.
+IV_CTL <- list(
+  G  = c("L_d_G",  "L_d_gdp", "L_d_peci", "L_long_int"),
+  GI = c("L_d_GI", "L_d_gdp", "L_d_peci", "L_d_GC", "L_long_int"),
+  GC = c("L_d_GI", "L_d_gdp", "L_d_peci", "L_d_GC", "L_long_int"),
+  N  = c("L_d_N",  "L_d_gdp", "L_d_G", "L_long_int"),
+  NI = c("L_d_NI", "L_d_gdp", "L_d_peci", "L_d_NC", "L_long_int"),
+  NC = c("L_d_NI", "L_d_gdp", "L_d_peci", "L_d_NC", "L_long_int"))
+IV_LAB <- c(G = "Environmental, total", GI = "Environmental, investment", GC = "Environmental, consumption",
+            N = "Non-environmental, total", NI = "Non-environmental, investment", NC = "Non-environmental, consumption")
+
+build_iv_vars <- function(H = 4) {
+  d <- build_vars(H = H)
+  d[, `:=`(NC = public_consumption_const_2015 - GC, NI = gfcf_public_const_2015 - GI)]
+  d[, N := NC + NI]
+  stopifnot(d[, all(NC > 0 & NI > 0, na.rm = TRUE)])
+  d[, `:=`(Y = gdp_const_2015, PINV = gfcf_private_const_2015)]
+  d[, L_Y := tlag(d, "Y")]
+  for (x in c("NC", "NI", "N")) {
+    d[, paste0("l_", x) := log(get(x))]
+    d[, paste0("d_", x) := get(paste0("l_", x)) - tlag(d, paste0("l_", x))]
+    d[, paste0("L_d_", x) := tlag(d, paste0("d_", x))]
+  }
+  for (x in c("Y", "PINV", "peci", "G", "GI", "GC", "N", "NI", "NC")) {
+    d[, paste0("L_", x) := tlag(d, x)]
+    acc <- 0
+    for (h in 0:H) {
+      acc <- acc + (tlag(d, x, -h) - d[[paste0("L_", x)]]) / d$L_Y
+      d[, paste0("cum_", x, h) := acc]
+    }
+    d[, paste0("shock_", x) := (get(x) - get(paste0("L_", x))) / L_Y]
+  }
+  for (v in grep("^L_d_|^L_long_int$", names(d), value = TRUE))   # second lags
+    d[, paste0("L2", substring(v, 2)) := tlag(d, v)]
+  d[]
+}
+
+# Residualise on controls + country FE (+ year FE)
+fe_resid <- function(dd, vars, w, time_fe = TRUE) {
+  f <- if (time_fe) ~ factor(time) + factor(geo) else ~ factor(geo)
+  W <- model.matrix(f, dd)
+  if (length(w)) W <- cbind(W, as.matrix(dd[, w, with = FALSE]))
+  q <- qr(W)
+  lapply(setNames(vars, vars), function(v) qr.resid(q, dd[[v]]))
+}
+
 # One-step IV cumulative multiplier (Ramey & Zubairy 2018), panel version.
-#   y ~ x (endogenous), instrument z, controls w, country + year FE,
-#   Driscoll-Kraay s.e. (Bartlett, lag m). Just-identified.
-# Returns the multiplier, its s.e., and the first-stage robust F (= t^2 of the
-# instrument with DK s.e.; with one instrument this is the Olea-Pflueger effective F).
-xtscc_iv <- function(d, y, x, z, w, m = 5) {
+#   y ~ x (endogenous), instrument z, controls w, country (+ year) FE. Just-identified.
+#   vce = "dk": Driscoll-Kraay (Bartlett, lag m); "cluster": clustered by country.
+# F1 = first-stage robust F (t^2 of the instrument; Olea-Pflueger effective F with one instrument).
+xtscc_iv <- function(d, y, x, z, w, m = 5, time_fe = TRUE, vce = "dk") {
   dd <- na.omit(d[, unique(c("geo", "time", y, x, z, w)), with = FALSE])
-  W <- cbind(as.matrix(dd[, w, with = FALSE]), model.matrix(~ factor(time) + factor(geo), dd)[, -1])
-  q <- qr(cbind(1, W))
-  res <- function(v) qr.resid(q, v)
-  yt <- res(dd[[y]]); xt <- res(dd[[x]]); zt <- res(dd[[z]])
-  dk <- function(score) {            # long-run variance of sum_i score_it
+  r <- fe_resid(dd, c(y, x, z), w, time_fe); yt <- r[[y]]; xt <- r[[x]]; zt <- r[[z]]
+  lrv <- function(score) {
+    if (vce == "cluster") return(sum(rowsum(score, dd$geo)^2))
     ht <- as.numeric(rowsum(score, dd$time)); Tn <- length(ht); S <- sum(ht^2)
-    for (j in 1:min(m, Tn - 1)) S <- S + 2 * (1 - j / (m + 1)) * sum(ht[(j + 1):Tn] * ht[1:(Tn - j)])
+    if (m > 0) for (j in 1:min(m, Tn - 1)) S <- S + 2 * (1 - j / (m + 1)) * sum(ht[(j + 1):Tn] * ht[1:(Tn - j)])
     S
   }
   zx <- sum(zt * xt); beta <- sum(zt * yt) / zx
-  se <- sqrt(dk(zt * (yt - xt * beta))) / abs(zx)
-  pi1 <- zx / sum(zt^2); se1 <- sqrt(dk(zt * (xt - zt * pi1))) / sum(zt^2)
+  se <- sqrt(lrv(zt * (yt - xt * beta))) / abs(zx)
+  pi1 <- zx / sum(zt^2); se1 <- sqrt(lrv(zt * (xt - zt * pi1))) / sum(zt^2)
   data.table(mult = beta, se = se, F1 = (pi1 / se1)^2, N = nrow(dd), countries = uniqueN(dd$geo))
 }

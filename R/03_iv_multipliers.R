@@ -5,34 +5,8 @@
 #  B3  response of total public spending to an environmental shock
 source("R/lp_functions.R")
 H <- 4; M <- 5
-d <- build_vars(H = H)
-d[, `:=`(NC = public_consumption_const_2015 - GC, NI = gfcf_public_const_2015 - GI)]
-d[, N := NC + NI]
-stopifnot(d[, all(NC > 0 & NI > 0, na.rm = TRUE)])
-d[, `:=`(Y = gdp_const_2015, PINV = gfcf_private_const_2015)]
-d[, L_Y := tlag(d, "Y")]
-for (x in c("NC", "NI", "N")) {            # lagged growth controls for the comparators
-  d[, tmp := log(get(x))]; d[, tmp2 := tmp - tlag(d, "tmp")]; d[, paste0("L_d_", x) := tlag(d, "tmp2")]
-}
-# exact scaled changes and their cumulative sums
-for (x in c("Y", "PINV", "peci", "G", "GI", "GC", "N", "NI", "NC")) {
-  d[, paste0("L_", x) := tlag(d, x)]
-  acc <- 0
-  for (h in 0:H) {
-    acc <- acc + (tlag(d, x, -h) - d[[paste0("L_", x)]]) / d$L_Y
-    d[, paste0("cum_", x, h) := acc]
-  }
-  d[, paste0("shock_", x) := (get(x) - get(paste0("L_", x))) / L_Y]
-}
-ctl <- list(
-  G  = c("L_d_G",  "L_d_gdp", "L_d_peci", "L_long_int"),
-  GI = c("L_d_GI", "L_d_gdp", "L_d_peci", "L_d_GC", "L_long_int"),
-  GC = c("L_d_GI", "L_d_gdp", "L_d_peci", "L_d_GC", "L_long_int"),
-  N  = c("L_d_N",  "L_d_gdp", "L_d_G", "L_long_int"),
-  NI = c("L_d_NI", "L_d_gdp", "L_d_peci", "L_d_NC", "L_long_int"),
-  NC = c("L_d_NI", "L_d_gdp", "L_d_peci", "L_d_NC", "L_long_int"))
-lab <- c(G = "Environmental, total", GI = "Environmental, investment", GC = "Environmental, consumption",
-         N = "Non-environmental, total", NI = "Non-environmental, investment", NC = "Non-environmental, consumption")
+d <- build_iv_vars(H)
+ctl <- IV_CTL; lab <- IV_LAB
 outcomes <- c(Y = "Y", Inv = "PINV", TotalPublic = "peci")
 out <- rbindlist(lapply(names(ctl), function(g) {
   r <- rbindlist(lapply(outcomes, function(o)
