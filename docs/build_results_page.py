@@ -457,6 +457,52 @@ add(f"""
 {table(["Point", "Asked for", "Status", "Note"], ref_rows, "ref")}
 </section>""")
 
+# 11b what the evidence supports ---------------------------------------------------
+_jo = [o for o in dict.fromkeys(joint.outcome) if o != "Y"][0]
+ji2, ji4 = g(joint, pair="Total", outcome=_jo, h=2), g(joint, pair="Total", outcome=_jo, h=4)
+pr_ = {h: b for h, b, e in irf_pts(PM, "G")}
+pn_ = irf_pts(PM, "N")
+giy = g(a1, outcome="GDP", spend="GI")
+gi0 = g(iv, spend="GI", outcome="Y", h=0)
+ti0, ti4 = g(tot, spend="GI", outcome="Y", h=0), g(tot, spend="GI", outcome="Y", h=4)
+lyG, lcG = g(loo, type="year", spend="G", outcome="Y", h=0), g(loo, type="country", spend="G", outcome="Y", h=0)
+allpos = bool((spec[(spec.outcome == "Y")].mult > 0).all())
+sup = [
+ ["Strong", "GDP is higher after an increase in environmental spending.",
+  f"Impact response {b0.mult:.2f} (s.e. {b0.se:.2f}). Positive in {'all' if allpos else 'most'} specification checks; {lyG['min']:.2f} to {lyG['max']:.2f} dropping one year, {lcG['min']:.2f} to {lcG['max']:.2f} dropping one country.",
+  "A statement about sign and timing, conditional on country and year effects and lagged controls."],
+ ["Strong", "Per euro of total public spending, the GDP multiplier is about 1 to 1.4.",
+  f"{t0.mult:.2f} (s.e. {t0.se:.2f}) on impact, {t4.mult:.2f} (s.e. {t4.se:.2f}) at year 4; first-stage F {t0.F1:.1f} and {t4.F1:.1f}. Investment shocks as instrument: {ti0.mult:.2f} to {ti4.mult:.2f}.",
+  "This is the multiplier of the spending package that environmental shocks arrive with, not of environmental spending alone."],
+ ["Strong", "Environmental spending is not less effective on GDP than other public spending.",
+  f"Estimated together: environmental {j0.env:.2f} (s.e. {j0.se_env:.2f}), non-environmental {j0.nonenv:.2f} (s.e. {j0.se_nonenv:.2f}), difference p = {j0.p:.2f}.",
+  "Equality is not rejected. The data do not show that it is more effective either."],
+ ["Strong", "Environmental spending shocks are part of broader fiscal expansions.",
+  f"Total public spending rises by {p0.mult:.2f} euros per environmental euro on impact (s.e. {p0.se:.2f}) and {p4.mult:.2f} over four years.",
+  "A descriptive fact about how these budgets move; it is itself a finding the paper can report."],
+ ["Moderate", "Investment shocks are the better-identified component.",
+  f"Not predictable from lagged variables; no pre-shock movement in GDP ({giy.b:.2f}, s.e. {giy.se:.2f}); impact response {gi0.mult:.2f} (s.e. {gi0.se:.2f}).",
+  "With other spending held fixed the investment estimate is imprecise, so this supports the design more than a magnitude."],
+ ["Moderate", "Productivity rises after environmental shocks and not after other public spending.",
+  f"{pr_[2]:.2f}% at year 2 and {pr_[4]:.2f}% at year 4 per 1% of GDP; non-environmental {pn_[2][1]:.2f}% at year 2.",
+  "Per environmental euro, so the same package caveat applies. Not specific to investment."],
+ ["Suggestive", "Private investment rises more after environmental than after other public spending.",
+  f"Joint estimate at year 2: {ji2.env:.2f} against {ji2.nonenv:.2f}, p = {ji2.p:.3f}; year 4: p = {ji4.p:.3f}.",
+  "Driven by the consumption component, which fails the pre-trend check. A candidate result, not a causal one."],
+ ["Suggestive", "Low- and high-income countries have similar multipliers.",
+  f"{nsig} of {nhet} differences significant at 10%.",
+  "Absence of a detected difference with wide intervals; the test has little power in the high-income group, where shocks are small."],
+]
+add(f"""
+<section id="supports">
+<h2>What the evidence supports</h2>
+<p>Claims the paper can make, ordered by how well the estimates carry them. "Strong" means stable across specifications, samples and inference methods. "Moderate" means supported in the baseline with one stated weakness. "Suggestive" means present in the data but open to a non-causal reading.</p>
+{table(["Support", "Claim", "Evidence", "How to state it"], sup, "ref")}
+<h3>A defensible core message</h3>
+<p>Environmental public spending in Europe moves together with the rest of the budget. Fiscal expansions that include it are followed by higher GDP, with a multiplier of about {t0.mult:.1f} to {t4.mult:.1f} per euro of total public spending, and by higher labour productivity. Per euro, environmental spending cannot be distinguished from other public spending in its effect on GDP, and no difference is detected between low- and high-income countries.</p>
+<p class="note">This paragraph is an interpretation of the table above, offered as a starting point for the abstract. It replaces the submitted paper's claims of multipliers above 2, of consumption outperforming investment, and of stronger effects in low-income countries.</p>
+</section>""")
+
 # 12 limits -----------------------------------------------------------------------
 add(f"""
 <section id="limits">
@@ -481,7 +527,7 @@ add(f"""
 
 NAV = [("summary", "Summary"), ("replication", "Replication"), ("method", "Specification"), ("multipliers", "Multipliers"),
        ("package", "Other spending"), ("shocks", "Shocks"), ("tests", "Tests"), ("robustness", "Robustness"),
-       ("labour", "Employment, productivity"), ("heterogeneity", "Income groups"), ("referees", "Referee points"), ("limits", "Limits")]
+       ("labour", "Employment, productivity"), ("heterogeneity", "Income groups"), ("referees", "Referee points"), ("supports", "What is supported"), ("limits", "What is not")]
 
 CSS = """
 :root{ /* layout: one reading column, 760px charts, sticky section index on wide screens */
