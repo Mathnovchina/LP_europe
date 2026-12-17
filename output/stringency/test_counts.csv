@@ -1,0 +1,11 @@
+measure,def,tests,sig10_dk,sig10_cluster,sig05_dk,sig05_cluster
+eps,yearly,60,28,25,21,15
+eps,fixed,60,38,37,34,31
+eps_mkt,yearly,60,0,0,0,0
+eps_mkt,fixed,60,0,1,0,1
+eps_nmkt,yearly,60,10,3,5,1
+eps_nmkt,fixed,60,2,2,0,1
+eps_tech,yearly,60,6,2,1,0
+eps_tech,fixed,60,18,8,14,6
+envtax_gdp,yearly,60,13,1,12,0
+envtax_gdp,fixed,60,11,0,7,0

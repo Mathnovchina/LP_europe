@@ -424,6 +424,50 @@ add(f"""
 <p><b>Interpretation.</b> The submitted paper's headline of larger multipliers in high-income countries is not supported. High-income estimates are imprecise because almost all the shock variation is in low-income countries. One rejection in {nhet} is fewer than chance would produce at the 10% level. The income split is also close to a split between two fixed sets of countries, so it cannot be separated from EU-membership vintage or reliance on EU funds (referee 1, 3.2).</p>
 </section>""")
 
+# 10b stringency -------------------------------------------------------------------
+strg = pd.read_csv(O + "stringency/iv_multipliers_by_stringency.csv")
+scnt = pd.read_csv(O + "stringency/test_counts.csv")
+schk = pd.read_csv(O + "stringency/income_vs_stringency_checks.csv")
+sgrp = pd.read_csv(O + "stringency/stringency_groups.csv")
+SLAB = dict(strg[["measure", "label"]].drop_duplicates().values)
+cnt_rows = [[SLAB[r.measure], "Yearly median, lagged" if r["def"] == "yearly" else "Fixed country groups", f"{r.sig10_dk} of {r.tests}", f"{r.sig10_cluster} of {r.tests}"] for _, r in scnt.iterrows()]
+sf, srows = [], []
+for o, ol in (("Y", "GDP"), ("PINV", "Private investment")):
+    for h in (0, 2, 4):
+        r = g(strg, measure="eps", denom="total", spend="G", outcome=o, h=h, **{"def": "yearly"})
+        if h in (0, 2):
+            sf += [(f"{ol}, year {h}: low stringency", r.low, r.se_low, 2, f"N {int(r.N)}"), (f"{ol}, year {h}: high stringency", r.high, r.se_high, 1, f"N {int(r.N)}")]
+        for dn, dl in (("env", "environmental euro"), ("total", "total public euro")):
+            q = g(strg, measure="eps", denom=dn, spend="G", outcome=o, h=h, **{"def": "yearly"})
+            srows.append([ol, dl, h, cell(q.low, q.se_low), cell(q.high, q.se_high), cell(q["diff"], q.se_diff), f"{q.p_diff:.3f}", f"{q.p_diff_cluster:.3f}"])
+chk_rows = [[c, f"{int((d_.p_diff < .1).sum())} of {len(d_)}", f"{int((d_.p_diff_cluster < .1).sum())} of {len(d_)}"] for c, d_ in schk.groupby("check", sort=False)]
+ge = g(sgrp, measure="eps", **{"def": "yearly"}); gf = g(sgrp, measure="eps", **{"def": "fixed"})
+epos = int((get(strg, measure="eps")["diff"] > 0).sum()); en = len(get(strg, measure="eps"))
+add(f"""
+<section id="stringency">
+<h2>Environmental policy stringency</h2>
+<p>A second state variable, replacing income: is the multiplier different where environmental policy is more stringent? Same estimator as the income split, with spending, instrument and controls interacted with a high-stringency dummy.</p>
+<h3>Data and definitions</h3>
+<ul>
+<li><b>OECD Environmental Policy Stringency index</b> (0 to 6, 1990–2020), overall and its three pillars. It covers {int(ge.countries)} of the 30 countries; Bulgaria, Cyprus, Croatia, Lithuania, Latvia, Malta and Romania are missing.</li>
+<li><b>Eurostat environmental tax revenue, % of GDP</b>, for all 30 countries. A weaker measure: revenue depends on the tax base as well as on rates.</li>
+<li>The EU ETS itself cannot be used. It is common to all members, so its sub-indicator does not vary across countries.</li>
+<li><b>Yearly:</b> above the cross-country median of the year, lagged one year. <b>Fixed:</b> the country's average rank is above the median country (for the overall index: {gf.high_countries.replace(" ", ", ")}).</li>
+</ul>
+<p class="note">Sources, queries and retrieval date: <code>data/stringency/SOURCES.md</code>. Built by <code>stringency_builder.py</code>, estimated by <code>R/08_stringency.R</code>.</p>
+<h3>How many differences are significant at 10%</h3>
+{table(["Measure", "Definition", "Driscoll–Kraay", "Country clustering"], cnt_rows, "ref")}
+<p class="note">60 tests per row: three spending items, GDP and private investment, two denominators, five horizons. About 6 would be expected by chance. No multiple-testing adjustment.</p>
+<h3>Overall index, total environmental spending, per euro of total public spending</h3>
+{forest(sf, ref=(0, 1), xlabel="Euros per euro of total public spending", lab_w=330)}
+{legend([("s1", "High stringency"), ("s2", "Low stringency")])}{BANDS}
+{table(["Outcome", "Per", "Year", "Low", "High", "High − low", "p, DK", "p, cluster"], srows, "num")}
+<h3>Is it income under another name?</h3>
+{table(["Check (60 tests each)", "Significant at 10%, DK", "Significant at 10%, cluster"], chk_rows, "ref")}
+<p><b>Evidence.</b> With the overall index the estimate is higher in the high-stringency group in {epos} of {en} tests, and the difference is significant far more often than chance. It is strongest for private investment. No single pillar shows it, the tax measure does not show it with clustered errors, and within high-income observations it mostly disappears (table above). The income split on the same sample shows nothing. Shocks are smaller in the high group (s.d. {ge.sd_shock_high:.3f}% of GDP against {ge.sd_shock_low:.3f}%), and {ge.low_income_share_low:.0%} of low-stringency observations are low-income against {ge.low_income_share_high:.0%}.</p>
+<p><b>Interpretation.</b> Unlike income, stringency separates the estimates. The per-environmental-euro values of 7 to 10 in the high group are not credible magnitudes, for the reason given under robustness: small shocks inflate the ratio. Per euro of total public spending the contrast is about 0.7 against 1.6 to 2.2 for GDP. One reading is that public environmental spending and regulation are complements for private investment. The split suggests this; it does not establish it, and seven countries, including three that dominate the shock variance, are outside the sample.</p>
+</section>""")
+
 # 11 referee status ---------------------------------------------------------------
 D, P_, T_, X_ = "<span class='pill ok'>Done</span>", "<span class='pill part'>Partly</span>", "<span class='pill txt'>Text to write</span>", "<span class='pill no'>Not done</span>"
 ref_rows = [
@@ -527,7 +571,7 @@ add(f"""
 
 NAV = [("summary", "Summary"), ("replication", "Replication"), ("method", "Specification"), ("multipliers", "Multipliers"),
        ("package", "Other spending"), ("shocks", "Shocks"), ("tests", "Tests"), ("robustness", "Robustness"),
-       ("labour", "Employment, productivity"), ("heterogeneity", "Income groups"), ("referees", "Referee points"), ("supports", "What is supported"), ("limits", "What is not")]
+       ("labour", "Employment, productivity"), ("heterogeneity", "Income groups"), ("stringency", "Policy stringency"), ("referees", "Referee points"), ("supports", "What is supported"), ("limits", "What is not")]
 
 CSS = """
 :root{ /* layout: one reading column, 760px charts, sticky section index on wide screens */
