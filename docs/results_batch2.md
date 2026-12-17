@@ -20,8 +20,8 @@ type: `largest_shocks.csv`.
 - **Five countries supply most of the identifying variation.** Bulgaria, Malta, Slovakia, Hungary
   and Lithuania account for 62% of the shock variance for total spending (BG 16%, MT 13%, SK 13%,
   HU 10%, LT 10%); Slovakia and Bulgaria alone account for 46% for consumption.
-- **All 20 largest shocks for total spending are in ten countries, nine of them post-2004 member
-  states plus Austria 1997.** None is in a large high-income economy.
+- **The 20 largest shocks for total spending come from eight countries:** seven post-2004 member
+  states (BG, MT, SK, HU, LT, EE, SI) plus Austria 1997. None is in a large high-income economy.
 - **Many are spike-and-reversal pairs:** MT 2015 (+0.33) / 2016 (−0.49); HU 2013 (+0.32) / 2016
   (−0.60); BG 2005 (−0.35) / 2006 (+0.56) / 2008 (−0.49); SK 2003 (+0.65).
 - **Several are level breaks:** Slovakia's consumption doubles in 2003 (+100%), Lithuania's total
