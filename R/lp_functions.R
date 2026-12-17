@@ -149,3 +149,24 @@ xtscc_iv <- function(d, y, x, z, w, m = 5, time_fe = TRUE, vce = "dk") {
   pi1 <- zx / sum(zt^2); se1 <- sqrt(lrv(zt * (xt - zt * pi1))) / sum(zt^2)
   data.table(mult = beta, se = se, F1 = (pi1 / se1)^2, N = nrow(dd), countries = uniqueN(dd$geo))
 }
+
+# General just-identified IV with k endogenous regressors x and k instruments z
+# (state-dependent multipliers). Returns coefficients and covariance matrix.
+iv_multi <- function(d, y, x, z, w, m = 5, vce = "dk") {
+  dd <- na.omit(d[, unique(c("geo", "time", y, x, z, w)), with = FALSE])
+  r <- fe_resid(dd, c(y, x, z), w); yt <- r[[y]]; X <- do.call(cbind, r[x]); Z <- do.call(cbind, r[z])
+  lrv <- function(sc) {
+    if (vce == "cluster") return(crossprod(rowsum(sc, dd$geo)))
+    ht <- rowsum(sc, dd$time); Tn <- nrow(ht); S <- crossprod(ht)
+    if (m > 0) for (j in 1:min(m, Tn - 1)) {
+      G <- crossprod(ht[(j + 1):Tn, , drop = FALSE], ht[1:(Tn - j), , drop = FALSE]); S <- S + (1 - j / (m + 1)) * (G + t(G)) }
+    S
+  }
+  ZXi <- solve(crossprod(Z, X)); b <- drop(ZXi %*% crossprod(Z, yt)); names(b) <- x
+  V <- ZXi %*% lrv(Z * drop(yt - X %*% b)) %*% t(ZXi); dimnames(V) <- list(x, x)
+  # first stage of each endogenous variable on all instruments: robust t^2 of its own instrument
+  ZZi <- solve(crossprod(Z))
+  F1 <- sapply(seq_along(x), function(k) { p <- drop(ZZi %*% crossprod(Z, X[, k]))
+    Vp <- ZZi %*% lrv(Z * drop(X[, k] - Z %*% p)) %*% ZZi; p[k]^2 / Vp[k, k] })
+  list(b = b, V = V, F1 = setNames(F1, x), N = nrow(dd))
+}
