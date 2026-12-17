@@ -134,3 +134,25 @@ the comparison with non-environmental spending (R2 major 4), not a large green m
 4. Can you take the narrative check of the largest shocks (section 2, point 3)? You know the
    national accounts sources better.
 5. Is it worth collecting EU-funds and EPS data now, given result 1?
+
+## 7. Update after the gap checks (same day)
+
+The four gaps listed in section 3 are now run; full tables in `docs/results_batch4.md`.
+
+- **Employment and productivity** are re-estimated with explicit units. Productivity rises after
+  environmental shocks (significant from year 2) and not after other public spending; investment
+  and consumption do not differ. Employment is significant only for consumption, years 0–1.
+- **Heterogeneity for employment and productivity:** 1 of 30 tests has p < 0.10 (employment,
+  total, year 4), none with country clustering. Over all 90 tests: 1.
+- **Anticipation:** no pre-trend before investment shocks. Consumption shocks are preceded by
+  higher GDP (3.20, s.e. 0.96) and private investment (2.64, s.e. 1.31) in the year before.
+- **Environmental against non-environmental, estimated jointly:** holding other public spending
+  fixed, the environmental GDP multiplier is 1.29 (0.67) on impact and not different from the
+  non-environmental one (p = 0.53). Private investment responds more to environmental spending
+  (about 2 against 0.2 after two to four years, p < 0.01), driven by consumption, which is the
+  component with the pre-trend.
+
+Effect on the framing in section 5: the joint estimate gives a third, cleaner GDP number (1.3,
+other spending held fixed) that agrees with the per-total-euro one. The only candidate for a
+distinctive environmental result is private-investment crowding-in, and it needs the pre-trend
+caveat.
