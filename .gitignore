@@ -2,3 +2,10 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# OS / editor junk
+__MACOSX/
+.DS_Store
+~$*
+__pycache__/
+*.pyc
