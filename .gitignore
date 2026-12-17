@@ -9,3 +9,9 @@ __MACOSX/
 ~$*
 __pycache__/
 *.pyc
+
+# Claude Code personal overrides
+.claude/settings.local.json
+
+# Stata binary graphs (regenerable, not readable without Stata)
+# *.gph

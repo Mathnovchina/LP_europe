@@ -1,90 +1,85 @@
-# Core functions for the panel local projections.
-# Replicates Stata: xtscc y shock controls i.time, fe lag(m)  (Hoechle 2007).
+# Core functions for the panel local projections (R port of the Stata workflow).
+# Estimator = Stata `xtscc y x i.time, fe lag(m)` (Hoechle 2007): within
+# estimator with Driscoll-Kraay standard errors, Bartlett kernel, lag m,
+# no small-sample correction.
 suppressPackageStartupMessages({library(readxl); library(data.table)})
 
-load_panel <- function(path = "green/green/eurostat_green_panel_full.xlsx") {
+DATA_PATH <- "data/eurostat_green_panel_full.xlsx"
+
+load_panel <- function(path = DATA_PATH) {
   d <- as.data.table(read_excel(path, sheet = "Sheet1", .name_repair = "minimal"))
-  d <- d[, which(names(d) != "" & !grepl("^Unnamed|^\\.\\.\\.", names(d))), with = FALSE]
-  d <- d[geo != "UK"]
+  d <- d[, which(names(d) != "" & !grepl("^Unnamed|^\\.\\.\\.|^A[KL]$", names(d))), with = FALSE]
+  d <- d[geo != "UK"]                      # as in the .do files
   d[, time := as.integer(time)]
   d[, long_int := long_rate_filled_estonia_full]
   setkey(d, geo, time)
-  d
+  d[]
 }
 
-# time-aware lag / lead within country (Stata L. / F. with gaps -> NA)
+# Time-aware lag (k > 0) / lead (k < 0) within country; gaps give NA, as Stata L./F.
 tlag <- function(d, v, k = 1) {
   key <- d[, .(geo, time = time + k, .v = get(v))]
   key[d[, .(geo, time)], on = .(geo, time), .v]
 }
 
-# Build all model variables for a given spending aggregate
-#   spend = "total" | "consumption" | "investment"
-build_vars <- function(d, spend = "total", H = 4) {
+# Spending aggregates: tot = total, inv = investment, con = consumption (COFOG GF05)
+SPEND <- c(tot = "G", inv = "GI", con = "GC")
+
+build_vars <- function(d = load_panel(), H = 4) {
   d <- copy(d)
-  d[, green := switch(spend,
-        total = env_investment_const_2015 + env_consumption_const_2015,
-        consumption = env_consumption_const_2015,
-        investment = env_investment_const_2015)]
-  d[green <= 0, green := NA]
-  d[, peci := public_consumption_const_2015 + gfcf_public_const_2015]
-  d[, inv := gfcf_private_const_2015]
-  d[, `:=`(gdp_log = log(gdp_const_2015), gov1_log = log(green), peci_log = log(peci),
-           totemp_log = log(workers_thousands), hour_log = log(hours_worked_thousands),
-           prod_log = log(value_added_per_1000_workers), inv_log = log(inv))]
-  for (x in c("gdp", "gov1", "peci", "totemp", "hour", "prod", "inv")) {
-    lv <- paste0(x, "_log")
-    d[, paste0("L_", lv) := tlag(d, lv, 1)]
-    d[, paste0("d", lv) := get(lv) - get(paste0("L_", lv))]
-    d[, paste0("L_d", lv) := tlag(d, paste0("d", lv), 1)]
-    for (h in 0:H)   # cumulative-type LHS: f^h.x - l.x
-      d[, paste0("c", lv, h) := tlag(d, lv, -h) - get(paste0("L_", lv))]
+  d[, `:=`(G  = env_investment_const_2015 + env_consumption_const_2015,
+           GI = env_investment_const_2015, GC = env_consumption_const_2015,
+           peci = public_consumption_const_2015 + gfcf_public_const_2015)]
+  lv <- c(gdp = "gdp_const_2015", peci = "peci", emp = "workers_thousands",
+          hour = "hours_worked_thousands", prod = "value_added_per_1000_workers",
+          pinv = "gfcf_private_const_2015", G = "G", GI = "GI", GC = "GC")
+  for (x in names(lv)) {
+    d[, paste0("l_", x) := log(get(lv[x]))]
+    d[, paste0("L_l_", x) := tlag(d, paste0("l_", x))]
+    d[, paste0("d_", x) := get(paste0("l_", x)) - get(paste0("L_l_", x))]
+    d[, paste0("L_d_", x) := tlag(d, paste0("d_", x))]
+    for (h in 0:H)   # LHS: f^h.x - l.x  (cumulative-type response, log points)
+      d[, paste0("c_", x, h) := tlag(d, paste0("l_", x), -h) - get(paste0("L_l_", x))]
   }
-  d[, L_long_int := tlag(d, "long_int", 1)]
-  # ex-ante scaling factors (lagged ratios)
-  d[, g_y := green / gdp_const_2015];       d[, L_g_y := tlag(d, "g_y", 1)]
-  d[, g_e := green / workers_thousands / 100]; d[, L_g_e := tlag(d, "g_e", 1)]
-  d[, g_i := green / gfcf_private_const_2015]; d[, L_g_i := tlag(d, "g_i", 1)]
-  d[, shock_raw := dgov1_log]
-  d[, shock_y := dgov1_log * L_g_y]
-  d[, shock_e := dgov1_log * L_g_e]
-  d[, shock_i := dgov1_log * L_g_i]
+  d[, L_long_int := tlag(d, "long_int")]
+  # Ex-ante conversion factors, lagged one year:
+  #  *_y : spending / GDP                 -> euro of GDP per euro of spending
+  #  *_i : spending / private investment  -> euro of private inv. per euro
+  #  *_e : spending / workers / 100       -> jobs per EUR 100,000 (spending in mn EUR, workers in thousands)
+  for (g in SPEND) {
+    d[, paste0("r_", g, "_y") := get(g) / gdp_const_2015]
+    d[, paste0("r_", g, "_i") := get(g) / gfcf_private_const_2015]
+    d[, paste0("r_", g, "_e") := get(g) / workers_thousands / 100]
+    for (s in c("y", "i", "e"))
+      d[, paste0("L_r_", g, "_", s) := tlag(d, paste0("r_", g, "_", s))]
+  }
+  # Income state: 1 = real GDP per capita below the yearly cross-country median
+  d[, low := as.numeric(real_gdp_per_capita < median(real_gdp_per_capita, na.rm = TRUE)), by = time]
   d[]
 }
 
-# Fixed-effects regression with Driscoll-Kraay SEs (Bartlett kernel, lag m)
-# returns coefficients / SEs for the variables in `keep`
-xtscc <- function(d, y, x, m = 1, time_fe = TRUE, keep = x[1]) {
-  dd <- na.omit(d[, c("geo", "time", y, x), with = FALSE])
+# Fixed-effects regression with Driscoll-Kraay SEs.
+xtscc <- function(d, y, x, m = 1, keep = x[1], time_fe = TRUE) {
+  dd <- na.omit(d[, unique(c("geo", "time", y, x)), with = FALSE])
   X <- as.matrix(dd[, x, with = FALSE])
-  if (time_fe) {
-    Tm <- model.matrix(~ factor(time), dd)[, -1, drop = FALSE]
-    X <- cbind(X, Tm)
-  }
-  # within transformation
+  if (time_fe) X <- cbind(X, model.matrix(~ factor(time), dd)[, -1, drop = FALSE])
   dm <- function(v) v - ave(v, dd$geo)
   Xw <- apply(X, 2, dm); yw <- dm(dd[[y]])
-  qrX <- qr(Xw); ok <- qrX$pivot[seq_len(qrX$rank)]
-  Xw <- Xw[, ok, drop = FALSE]
+  q <- qr(Xw); Xw <- Xw[, q$pivot[seq_len(q$rank)], drop = FALSE]
   XtXi <- solve(crossprod(Xw))
-  b <- drop(XtXi %*% crossprod(Xw, yw))
+  b <- drop(XtXi %*% crossprod(Xw, yw)); names(b) <- colnames(Xw)
   e <- drop(yw - Xw %*% b)
-  # h_t = sum_i x_it e_it
-  ht <- rowsum(Xw * e, dd$time)
-  Tn <- nrow(ht)
-  S <- crossprod(ht)
+  ht <- rowsum(Xw * e, dd$time)            # h_t = sum_i x_it e_it
+  Tn <- nrow(ht); S <- crossprod(ht)
   if (m > 0) for (j in 1:min(m, Tn - 1)) {
     G <- crossprod(ht[(j + 1):Tn, , drop = FALSE], ht[1:(Tn - j), , drop = FALSE])
     S <- S + (1 - j / (m + 1)) * (G + t(G))
   }
   V <- XtXi %*% S %*% XtXi
-  se <- sqrt(diag(V)); names(se) <- names(b) <- colnames(Xw)
-  data.table(var = keep, b = b[keep], se = se[keep], N = nrow(dd),
-             groups = uniqueN(dd$geo), periods = Tn)
+  se <- sqrt(diag(V)); names(se) <- names(b)
+  data.table(term = keep, b = b[keep], se = se[keep], N = nrow(dd),
+             countries = uniqueN(dd$geo), years = Tn)
 }
 
-# Run one LP block over horizons
-lp <- function(d, lhs, shock, controls, m, H = 4, ...) {
-  rbindlist(lapply(0:H, function(h)
-    cbind(h = h, xtscc(d, paste0(lhs, h), c(shock, controls), m = m, keep = shock, ...))))
-}
+lp <- function(d, lhs, x, m, keep = x[1], H = 4)
+  rbindlist(lapply(0:H, function(h) cbind(h = h, xtscc(d, paste0(lhs, h), x, m, keep))))
