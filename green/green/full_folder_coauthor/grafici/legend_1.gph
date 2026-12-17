@@ -1,0 +1,661 @@
+StataFileTM:00001:01000:LiveGPH:                       :
+00005:00004:
+*! classname: twowaygraph_g
+*! family: twoway
+*! command: twoway (rarea u1_all d1_all Years,         fcolor(gs10) fintensity(none) lcolor(gs0) lwidth(none) lpattern(solid))     (line b_all Years,         lcolor(blue) lwidth(medthick) msymbol(none) connect(direct))     (line bl_AT Years, lcolor(red)           lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_BE Years, lcolor(green)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_BG Years, lcolor(orange)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_CH Years, lcolor(purple)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_CY Years, lcolor(teal)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_CZ Years, lcolor(brown)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_DE Years, lcolor(cranberry)     lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_DK Years, lcolor(forest_green)  lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_EE Years, lcolor(gold)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_EL Years, lcolor(emidblue)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_ES Years, lcolor(dkorange)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_FI Years, lcolor(navy)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_FR Years, lcolor(maroon)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_HR Years, lcolor(eltgreen)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_HU Years, lcolor(ebblue)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_IE Years, lcolor(red)           lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_IS Years, lcolor(green)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_IT Years, lcolor(orange)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_LT Years, lcolor(purple)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_LU Years, lcolor(teal)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_LV Years, lcolor(brown)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_MT Years, lcolor(cranberry)     lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_NL Years, lcolor(forest_green)  lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_NO Years, lcolor(gold)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_PL Years, lcolor(emidblue)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_PT Years, lcolor(dkorange)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_RO Years, lcolor(navy)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_SE Years, lcolor(maroon)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_SI Years, lcolor(eltgreen)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_SK Years, lcolor(ebblue)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line Zero Years,         lcolor(black) lpattern(shortdash) msymbol(none) connect(direct)),     legend(         order(             2  "Baseline"             3  "AT"  4  "BE"  5  "BG"  6  "CH"  7  "CY"  8  "CZ"  9  "DE"             10 "DK" 11 "EE" 12 "EL" 13 "ES" 14 "FI" 15 "FR" 16 "HR" 17 "HU"             18 "IE" 19 "IS" 20 "IT" 21 "LT" 22 "LU" 23 "LV" 24 "MT"             25 "NL" 26 "NO" 27 "PL" 28 "PT" 29 "RO" 30 "SE" 31 "SI" 32 "SK"         )         cols(4) pos(6) ring(1) region(lstyle(none)) size(small)     )     xtitle("Year")     title("Response of Y to GI_Green", size(medium) color(black))    graphregion(color(white))     plotregion(color(white) )
+*! command_date: 16 Dec 2025
+*! command_time: 13:11:49
+*! datafile: 
+*! datafile_date: 
+*! scheme: s2color
+*! naturallywhite: 1
+*! xsize: 5.5
+*! ysize: 4
+*! end
+<BeginItem> serset K600000e73f80 
+<BeginSerset>
+<BeginSeries>
+.name = `"u1_all"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  2.300406455993652
+.max =  4.815847873687744
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"d1_all"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  -1.4742591381073
+.max =  1.293334245681763
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"Years"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  0
+.max =  4
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"b_all"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6466422080993652
+.max =  2.191481113433838
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_AT"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .3856546580791473
+.max =  2.182651519775391
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_BE"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6935155987739563
+.max =  2.191181659698486
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_BG"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .4432457387447357
+.max =  2.262033700942993
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_CH"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .8122566342353821
+.max =  2.336907625198364
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_CY"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .8103238940238953
+.max =  1.853642106056213
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_CZ"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6432039141654968
+.max =  2.193374872207642
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_DE"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .4620625972747803
+.max =  2.070727348327637
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_DK"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6162867546081543
+.max =  2.229958057403564
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_EE"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .3067791759967804
+.max =  2.016513824462891
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_EL"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  -.0519400201737881
+.max =  1.569522023200989
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_ES"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .7033206224441528
+.max =  2.123331069946289
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_FI"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .5324980616569519
+.max =  2.18962836265564
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_FR"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6928566098213196
+.max =  2.16498851776123
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_HR"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .7514650821685791
+.max =  2.204401016235352
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_HU"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  1.465693116188049
+.max =  3.71987771987915
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_IE"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  1.089805483818054
+.max =  2.112983226776123
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_IS"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .7102446556091309
+.max =  2.179447174072266
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_IT"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .7064896821975708
+.max =  2.163983345031738
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_LT"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  1.046884894371033
+.max =  2.792406797409058
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_LU"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .7364127635955811
+.max =  2.353228092193604
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_LV"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .2888280749320984
+.max =  1.568109154701233
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_MT"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .4176979064941406
+.max =  2.766629934310913
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_NL"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .628193199634552
+.max =  2.201123714447021
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_NO"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .4898771643638611
+.max =  2.165316581726074
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_PL"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6352224349975586
+.max =  2.141985893249512
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_PT"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .5846099257469177
+.max =  2.055107593536377
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_RO"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6559367775917053
+.max =  2.282255411148071
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_SE"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6526828408241272
+.max =  2.255393028259277
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_SI"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  1.034986853599548
+.max =  2.545060873031616
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"bl_SK"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  .6823290586471558
+.max =  2.201280117034912
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+<BeginSeries>
+.name = `"Zero"'
+.label = `""'
+.format = `"%9.0g"'
+.type.set numeric
+.min =  0
+.max =  0
+.median = (.)
+.pct25 = (.)
+.pct75 = (.)
+.categories = (.)
+<EndSeries>
+.weight_id = (.)
+<BeginSersetData>
+sersetreadwrite #      ˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛˛u1_all                                                                                                                                                d1_all                                                                                                                                                Years                                                                                                                                                 b_all                                                                                                                                                 bl_AT                                                                                                                                                 bl_BE                                                                                                                                                 bl_BG                                                                                                                                                 bl_CH                                                                                                                                                 bl_CY                                                                                                                                                 bl_CZ                                                                                                                                                 bl_DE                                                                                                                                                 bl_DK                                                                                                                                                 bl_EE                                                                                                                                                 bl_EL                                                                                                                                                 bl_ES                                                                                                                                                 bl_FI                                                                                                                                                 bl_FR                                                                                                                                                 bl_HR                                                                                                                                                 bl_HU                                                                                                                                                 bl_IE                                                                                                                                                 bl_IS                                                                                                                                                 bl_IT                                                                                                                                                 bl_LT                                                                                                                                                 bl_LU                                                                                                                                                 bl_LV                                                                                                                                                 bl_MT                                                                                                                                                 bl_NL                                                                                                                                                 bl_NO                                                                                                                                                 bl_PL                                                                                                                                                 bl_PT                                                                                                                                                 bl_RO                                                                                                                                                 bl_SE                                                                                                                                                 bl_SI                                                                                                                                                 bl_SK                                                                                                                                                 Zero                                                                                                                                                  %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                    %9.0g                                                       Ä;g@   ¿êñ˜ø            K±‰?   ‡êÆÿ?   †G1Ê?   `#^‹?   †˛È?   `,ÓÈ?   ` ï‰?    oí›?    ü∏„?    E¢”?   ‡·ó™ø   @öÅÊ?   `9
+·?   †·+Ê?   Ä Ë?   †zs˜?   ‡◊oÒ?    S∫Ê?   @êõÊ?   `
+¿?   Ä±êÁ?   ¿(|“?    êª⁄?   †(‰?   ¿%Zﬂ?    æS‰?   ‡µ‚?    o˝‰?    «‚‰?   `Nè?   ¿£’Â?           †mC@   @±Ù?      @   @'à@    v@   @äá@    •@   †¸±@   †Ñ®˝?    å@   ÄŸê @   @Ù÷@    “! @    √˘?    ï¸ @   ‡[Ñ@   ÄÂQ@    ù¢@   @O¬@   ¿cÁ @    Ço@   Ä÷O@   `ŸV@   @i”@   †˘˘?   ‡"@   ¿Êõ@   ÄëR@   Ä…"@   @‹p @    B@   Ä@   ‡H\@   ¿8ú@        ‹9@˙ã•?    ŸˇÂ?˜·Ÿ?Ë=‰?ˆ˙?©åÍ?¨∞≈?ç„?Ôıﬁ?|∞‰?Û;Ω?Ê»?‚?∫7·?5T‰?˘Ë?î√	@õˇ?yâ‡?D4‚?Áœ@Õ„?Õ∑»?∞a·?_ˇ„?ù‚?=Zﬁ?/Â?NFÏ?≈(È?€Ë˙?öÙ?    «˘]@F>  Ä?(ÓÊ?ç”Ÿ?åÊ?èÜ @I∞ˆ?Ü¢ß?¿óÈ?Ùòÿ?CË?ö¯√?:	ò?—ª·?Kﬂ·?ŸÂ?„Í?K
+@ä›?≈Â?òF„?¸$@ÃwÓ?àB†?4s-@SIÊ?9µ‡?d[€?≤‡?àÏ?„«Ï?o @œï˘?    ¶»ó@µv∏æ   @:A@ê∞@R<@)≈@Âè@pŒ?A`@ÃÜ@¢∑@ê@+f®?®‰@ﬂ"@,è
+@Ë@GY@Ö÷@|@¥~
+@À∂2@Jõ@l√?w1@6ﬂ@åî
+@L	@‚Ü@y@\X@G‚"@∆·@    mö@kî'ø  @@‡(@£¸?0ß@üV˝?"	@%DÌ?%1@º$¯?ß¿@hÃ?äô?M @l˚@ﬂ@4è@zn@;@Ûh@3G@ß"@O…@"õ√?ûÑ@v=@ÿº@>W@_⁄Ù?Ùy	@®@∆ˆ@âÖ
+@    o1@Ü¥ºø  Ä@Xä%?át≈>=ä1?Ò‚>O?cqO?©$?xìÏ>¯ƒ?)ù>øTΩ“4?ÀQ?_1?`@?’õª?ø~ã?ò“5?Ç‹4?S Ü?åÖ<?F·ì>Ä‹’>E— ?.—˙>ù"?ˇ®?yÎ'?9'?szÑ?≠.?                                                                                                             
+<EndSersetData>
+<EndSerset>
+<EndItem>
+<BeginItem> scheme K600000c7f000 
+.setscheme , scheme(s2color) naturallywhite(1)
+<EndItem>
+<BeginItem> twowaygraph_g K600000bfab80 <UseScheme> K600000c7f000
+.style.editstyle boxstyle( linestyle( color(white)) shadestyle( color(white))) editcopy
+.sersets[1] = .__Map.K600000e73f80.ref
+.insert (plotregion1 = .plotregion.new , style(scheme twoway) graph(`.objkey')) at 1 1
+.plotregion1.style.editstyle boxstyle( linestyle( color(white)) shadestyle( color(white))) editcopy
+.plotregion1.Declare plot1 = .y2xview_g.new , type(rarea) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof u1_all') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p1area) ybvar(`.sersets[1].seriesof d1_all')
+.plotregion1.plot1.style.editstyle line(color(gs0)) area(linestyle(color(gs0))) line(width(none)) area(linestyle(width(none))) line(pattern(solid)) area(linestyle(pattern(solid))) area(shadestyle(color(gs10))) area(shadestyle(intensity(none))) editcopy
+.plotregion1.plot1.bar_drop_to.setstyle , style(x)
+.plotregion1.Declare plot2 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof b_all') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p2line) 
+.plotregion1.plot2.style.editstyle line(color(blue)) area(linestyle(color(blue))) line(width(medthick)) area(linestyle(width(medthick))) marker(symbol(none)) editcopy
+.plotregion1.plot2.style.editstyle connect(direct) editcopy
+.plotregion1.plot2._maybe_override_type
+.plotregion1.Declare plot3 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_AT') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p3line) 
+.plotregion1.plot3.style.editstyle line(color(red)) area(linestyle(color(red))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot3.style.editstyle connect(direct) editcopy
+.plotregion1.plot3._maybe_override_type
+.plotregion1.Declare plot4 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_BE') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p4line) 
+.plotregion1.plot4.style.editstyle line(color(green)) area(linestyle(color(green))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot4.style.editstyle connect(direct) editcopy
+.plotregion1.plot4._maybe_override_type
+.plotregion1.Declare plot5 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_BG') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p5line) 
+.plotregion1.plot5.style.editstyle line(color(orange)) area(linestyle(color(orange))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot5.style.editstyle connect(direct) editcopy
+.plotregion1.plot5._maybe_override_type
+.plotregion1.Declare plot6 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_CH') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p6line) 
+.plotregion1.plot6.style.editstyle line(color(purple)) area(linestyle(color(purple))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot6.style.editstyle connect(direct) editcopy
+.plotregion1.plot6._maybe_override_type
+.plotregion1.Declare plot7 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_CY') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p7line) 
+.plotregion1.plot7.style.editstyle line(color(teal)) area(linestyle(color(teal))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot7.style.editstyle connect(direct) editcopy
+.plotregion1.plot7._maybe_override_type
+.plotregion1.Declare plot8 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_CZ') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p8line) 
+.plotregion1.plot8.style.editstyle line(color(brown)) area(linestyle(color(brown))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot8.style.editstyle connect(direct) editcopy
+.plotregion1.plot8._maybe_override_type
+.plotregion1.Declare plot9 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_DE') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p9line) 
+.plotregion1.plot9.style.editstyle line(color(cranberry)) area(linestyle(color(cranberry))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot9.style.editstyle connect(direct) editcopy
+.plotregion1.plot9._maybe_override_type
+.plotregion1.Declare plot10 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_DK') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p10line) 
+.plotregion1.plot10.style.editstyle line(color(forest_green)) area(linestyle(color(forest_green))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot10.style.editstyle connect(direct) editcopy
+.plotregion1.plot10._maybe_override_type
+.plotregion1.Declare plot11 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_EE') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p11line) 
+.plotregion1.plot11.style.editstyle line(color(gold)) area(linestyle(color(gold))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot11.style.editstyle connect(direct) editcopy
+.plotregion1.plot11._maybe_override_type
+.plotregion1.Declare plot12 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_EL') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p12line) 
+.plotregion1.plot12.style.editstyle line(color(emidblue)) area(linestyle(color(emidblue))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot12.style.editstyle connect(direct) editcopy
+.plotregion1.plot12._maybe_override_type
+.plotregion1.Declare plot13 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_ES') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p13line) 
+.plotregion1.plot13.style.editstyle line(color(dkorange)) area(linestyle(color(dkorange))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot13.style.editstyle connect(direct) editcopy
+.plotregion1.plot13._maybe_override_type
+.plotregion1.Declare plot14 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_FI') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p14line) 
+.plotregion1.plot14.style.editstyle line(color(navy)) area(linestyle(color(navy))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot14.style.editstyle connect(direct) editcopy
+.plotregion1.plot14._maybe_override_type
+.plotregion1.Declare plot15 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_FR') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p15line) 
+.plotregion1.plot15.style.editstyle line(color(maroon)) area(linestyle(color(maroon))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot15.style.editstyle connect(direct) editcopy
+.plotregion1.plot15._maybe_override_type
+.plotregion1.Declare plot16 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_HR') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p1line) 
+.plotregion1.plot16.style.editstyle line(color(eltgreen)) area(linestyle(color(eltgreen))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot16.style.editstyle connect(direct) editcopy
+.plotregion1.plot16._maybe_override_type
+.plotregion1.Declare plot17 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_HU') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p2line) 
+.plotregion1.plot17.style.editstyle line(color(ebblue)) area(linestyle(color(ebblue))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot17.style.editstyle connect(direct) editcopy
+.plotregion1.plot17._maybe_override_type
+.plotregion1.Declare plot18 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_IE') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p3line) 
+.plotregion1.plot18.style.editstyle line(color(red)) area(linestyle(color(red))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot18.style.editstyle connect(direct) editcopy
+.plotregion1.plot18._maybe_override_type
+.plotregion1.Declare plot19 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_IS') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p4line) 
+.plotregion1.plot19.style.editstyle line(color(green)) area(linestyle(color(green))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot19.style.editstyle connect(direct) editcopy
+.plotregion1.plot19._maybe_override_type
+.plotregion1.Declare plot20 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_IT') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p5line) 
+.plotregion1.plot20.style.editstyle line(color(orange)) area(linestyle(color(orange))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot20.style.editstyle connect(direct) editcopy
+.plotregion1.plot20._maybe_override_type
+.plotregion1.Declare plot21 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_LT') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p6line) 
+.plotregion1.plot21.style.editstyle line(color(purple)) area(linestyle(color(purple))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot21.style.editstyle connect(direct) editcopy
+.plotregion1.plot21._maybe_override_type
+.plotregion1.Declare plot22 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_LU') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p7line) 
+.plotregion1.plot22.style.editstyle line(color(teal)) area(linestyle(color(teal))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot22.style.editstyle connect(direct) editcopy
+.plotregion1.plot22._maybe_override_type
+.plotregion1.Declare plot23 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_LV') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p8line) 
+.plotregion1.plot23.style.editstyle line(color(brown)) area(linestyle(color(brown))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot23.style.editstyle connect(direct) editcopy
+.plotregion1.plot23._maybe_override_type
+.plotregion1.Declare plot24 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_MT') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p9line) 
+.plotregion1.plot24.style.editstyle line(color(cranberry)) area(linestyle(color(cranberry))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot24.style.editstyle connect(direct) editcopy
+.plotregion1.plot24._maybe_override_type
+.plotregion1.Declare plot25 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_NL') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p10line) 
+.plotregion1.plot25.style.editstyle line(color(forest_green)) area(linestyle(color(forest_green))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot25.style.editstyle connect(direct) editcopy
+.plotregion1.plot25._maybe_override_type
+.plotregion1.Declare plot26 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_NO') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p11line) 
+.plotregion1.plot26.style.editstyle line(color(gold)) area(linestyle(color(gold))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot26.style.editstyle connect(direct) editcopy
+.plotregion1.plot26._maybe_override_type
+.plotregion1.Declare plot27 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_PL') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p12line) 
+.plotregion1.plot27.style.editstyle line(color(emidblue)) area(linestyle(color(emidblue))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot27.style.editstyle connect(direct) editcopy
+.plotregion1.plot27._maybe_override_type
+.plotregion1.Declare plot28 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_PT') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p13line) 
+.plotregion1.plot28.style.editstyle line(color(dkorange)) area(linestyle(color(dkorange))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot28.style.editstyle connect(direct) editcopy
+.plotregion1.plot28._maybe_override_type
+.plotregion1.Declare plot29 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_RO') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p14line) 
+.plotregion1.plot29.style.editstyle line(color(navy)) area(linestyle(color(navy))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot29.style.editstyle connect(direct) editcopy
+.plotregion1.plot29._maybe_override_type
+.plotregion1.Declare plot30 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_SE') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p15line) 
+.plotregion1.plot30.style.editstyle line(color(maroon)) area(linestyle(color(maroon))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot30.style.editstyle connect(direct) editcopy
+.plotregion1.plot30._maybe_override_type
+.plotregion1.Declare plot31 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_SI') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p1line) 
+.plotregion1.plot31.style.editstyle line(color(eltgreen)) area(linestyle(color(eltgreen))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot31.style.editstyle connect(direct) editcopy
+.plotregion1.plot31._maybe_override_type
+.plotregion1.Declare plot32 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof bl_SK') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p2line) 
+.plotregion1.plot32.style.editstyle line(color(ebblue)) area(linestyle(color(ebblue))) line(pattern(dash)) area(linestyle(pattern(dash))) marker(symbol(Oh)) marker(size(vsmall)) editcopy
+.plotregion1.plot32.style.editstyle connect(direct) editcopy
+.plotregion1.plot32._maybe_override_type
+.plotregion1.Declare plot33 = .yxview.new , type(line) serset(`.sersets[1].objkey') yvariable(`.sersets[1].seriesof Zero') xvariable(`.sersets[1].seriesof Years')    plotregion(`.plotregion1.objkey') style(scheme p3line) 
+.plotregion1.plot33.style.editstyle line(color(black)) area(linestyle(color(black))) line(pattern(shortdash)) area(linestyle(pattern(shortdash))) marker(symbol(none)) editcopy
+.plotregion1.plot33.style.editstyle connect(direct) editcopy
+.plotregion1.plot33._maybe_override_type
+.plotregion1.clear_scales
+.plotregion1.reset_scales , noclear
+.n_views = 33
+.n_plotregions = 1
+.last_style = 33
+.x_scales = `" "1""'
+.y_scales = `" "1""'
+.create_axes 1 1 "9" "" 9
+.style.editstyle legend_position(6) editcopy
+.style.editstyle legend_ring(1) editcopy
+.insert (legend = .legend_g.new, graphs(`.objkey') style(scheme)) below plotregion1 , ring(1) 
+.legend.style.editstyle box_alignment(S) editcopy
+.legend.style.editstyle boxstyle( linestyle(none)) editcopy
+.legend.style.editstyle labelstyle( size(small)) editcopy
+.legend.holes = ""
+.legend.style.editstyle  cols(4) editcopy
+.legend.insert (note = .sized_textbox.new, mtextq(`""') style(scheme leg_note) ) below plotregion1 , ring(3) 
+.legend.note.style.editstyle box_alignment(SW) editcopy
+.legend.note.style.editstyle horizontal(left) editcopy
+.legend.insert (caption = .sized_textbox.new, mtextq(`""') style(scheme leg_caption) ) below plotregion1 , ring(5) 
+.legend.caption.style.editstyle box_alignment(SW) editcopy
+.legend.caption.style.editstyle horizontal(left) editcopy
+.legend.insert (subtitle = .sized_textbox.new, mtextq(`""') style(scheme leg_subtitle) ) above plotregion1 , ring(6) 
+.legend.subtitle.style.editstyle box_alignment(N) editcopy
+.legend.subtitle.style.editstyle horizontal(center) editcopy
+.legend.insert (title = .sized_textbox.new, mtextq(`""') style(scheme leg_title) ) above plotregion1 , ring(7) 
+.legend.title.style.editstyle box_alignment(N) editcopy
+.legend.title.style.editstyle horizontal(center) editcopy
+.legend.rebuild
+.legend.parse_order 2  "Baseline"             3  "AT"  4  "BE"  5  "BG"  6  "CH"  7  "CY"  8  "CZ"  9  "DE"             10 "DK" 11 "EE" 12 "EL" 13 "ES" 14 "FI" 15 "FR" 16 "HR" 17 "HU"             18 "IE" 19 "IS" 20 "IT" 21 "LT" 22 "LU" 23 "LV" 24 "MT"             25 "NL" 26 "NO" 27 "PL" 28 "PT" 29 "RO" 30 "SE" 31 "SI" 32 "SK"
+.legend.repositionkeys
+.xaxis1.title.edit , mtextq(`""Year""')   replace
+.insert (r1title = .sized_textbox.new, mtextq(`""') style(scheme r1title) orientation(vertical)) rightof plotregion1 , ring(1) 
+.insert (r2title = .sized_textbox.new, mtextq(`""') style(scheme r2title) orientation(vertical)) rightof plotregion1 , ring(2) 
+.insert (l1title = .sized_textbox.new, mtextq(`""') style(scheme l1title) orientation(vertical)) leftof plotregion1 , ring(1) 
+.insert (l2title = .sized_textbox.new, mtextq(`""') style(scheme l2title) orientation(vertical)) leftof plotregion1 , ring(2) 
+.insert (t1title = .sized_textbox.new, mtextq(`""') style(scheme t1title) ) above plotregion1 , ring(1) 
+.insert (t2title = .sized_textbox.new, mtextq(`""') style(scheme t2title) ) above plotregion1 , ring(2) 
+.insert (b1title = .sized_textbox.new, mtextq(`""') style(scheme b1title) ) below plotregion1 , ring(1) 
+.insert (b2title = .sized_textbox.new, mtextq(`""') style(scheme b1title) ) below plotregion1 , ring(2) 
+.insert (note = .sized_textbox.new, mtextq(`""') style(scheme note) ) below plotregion1 , ring(4) 
+.note.style.editstyle box_alignment(SW) editcopy
+.note.style.editstyle horizontal(left) editcopy
+.insert (caption = .sized_textbox.new, mtextq(`""') style(scheme caption) ) below plotregion1 , ring(5) 
+.caption.style.editstyle box_alignment(SW) editcopy
+.caption.style.editstyle horizontal(left) editcopy
+.insert (subtitle = .sized_textbox.new, mtextq(`""') style(scheme subtitle) ) above plotregion1 , ring(6) 
+.subtitle.style.editstyle box_alignment(N) editcopy
+.subtitle.style.editstyle horizontal(center) editcopy
+.insert (title = .sized_textbox.new, mtextq(`""Response of Y to GI_Green""') style(scheme title) ) above plotregion1 , ring(7) 
+.title.style.editstyle box_alignment(N) editcopy
+.title.style.editstyle horizontal(center) editcopy
+.title.style.editstyle  size(medium) color(black) editcopy
+.insert (spacert = .spacer.new) above plotregion1 , ring(11)
+.insert (spacerb = .spacer.new) below plotregion1 , ring(11)
+.insert (spacerl = .spacer.new) leftof plotregion1 , ring(11)
+.insert (spacerr = .spacer.new) rightof plotregion1 , ring(11)
+.command = `"twoway (rarea u1_all d1_all Years,         fcolor(gs10) fintensity(none) lcolor(gs0) lwidth(none) lpattern(solid))     (line b_all Years,         lcolor(blue) lwidth(medthick) msymbol(none) connect(direct))     (line bl_AT Years, lcolor(red)           lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_BE Years, lcolor(green)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_BG Years, lcolor(orange)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_CH Years, lcolor(purple)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_CY Years, lcolor(teal)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_CZ Years, lcolor(brown)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_DE Years, lcolor(cranberry)     lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_DK Years, lcolor(forest_green)  lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_EE Years, lcolor(gold)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_EL Years, lcolor(emidblue)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_ES Years, lcolor(dkorange)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_FI Years, lcolor(navy)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_FR Years, lcolor(maroon)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_HR Years, lcolor(eltgreen)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_HU Years, lcolor(ebblue)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_IE Years, lcolor(red)           lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_IS Years, lcolor(green)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_IT Years, lcolor(orange)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_LT Years, lcolor(purple)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_LU Years, lcolor(teal)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_LV Years, lcolor(brown)         lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_MT Years, lcolor(cranberry)     lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_NL Years, lcolor(forest_green)  lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_NO Years, lcolor(gold)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_PL Years, lcolor(emidblue)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_PT Years, lcolor(dkorange)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_RO Years, lcolor(navy)          lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_SE Years, lcolor(maroon)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_SI Years, lcolor(eltgreen)      lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line bl_SK Years, lcolor(ebblue)        lpattern(dash) msymbol(Oh) msize(vsmall) connect(direct))     (line Zero Years,         lcolor(black) lpattern(shortdash) msymbol(none) connect(direct)),     legend(         order(             2  "Baseline"             3  "AT"  4  "BE"  5  "BG"  6  "CH"  7  "CY"  8  "CZ"  9  "DE"             10 "DK" 11 "EE" 12 "EL" 13 "ES" 14 "FI" 15 "FR" 16 "HR" 17 "HU"             18 "IE" 19 "IS" 20 "IT" 21 "LT" 22 "LU" 23 "LV" 24 "MT"             25 "NL" 26 "NO" 27 "PL" 28 "PT" 29 "RO" 30 "SE" 31 "SI" 32 "SK"         )         cols(4) pos(6) ring(1) region(lstyle(none)) size(small)     )     xtitle("Year")     title("Response of Y to GI_Green", size(medium) color(black))    graphregion(color(white))     plotregion(color(white) )"'
+.date = "16 Dec 2025"
+.time = "13:11:49"
+.dta_file = ""
+.dta_date = ""
+.legend.Edit, style(cols(8)) style(rows(0)) keepstyles
+.legend.Edit, style(labelstyle(size(vsmall)))
+.plotregion1.draw_view.setstyle, style(no)
+.title.draw_view.setstyle, style(no)
+.xaxis1.draw_view.setstyle, style(no)
+.yaxis1.draw_view.setstyle, style(no)
+.legend.DragBy 48.565347454342 -.1462811670311446
+.legend.Edit, style(cols(5)) style(rows(0)) keepstyles
+.legend.Edit, style(labelstyle(size(medium)))
+.legend.DragBy -6.436371349370626 .2925623340623048
+<EndItem>
