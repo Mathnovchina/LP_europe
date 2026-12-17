@@ -9,3 +9,4 @@
 | 2026-12-17 | 1 | — | n/a | Finding: Table 5 GDP row (GI) equals the ex-2020–22 row of Table 10; full-sample values are 1.80, 1.86, 2.07, 2.17, 1.94. | To discuss |
 | 2026-12-17 | 1 | — | n/a | Open: small unexplained differences (≤0.5) in private-investment multipliers by income group for GI and GC (Tables 8–9). | Open |
 | 2026-12-17 | 2 | `docs/revision_plan.md` | n/a | Referee points mapped to actions and to `text.docx`. | Proposed |
+| 2026-12-17 | 3 | `R/03_iv_multipliers.R`, `R/lp_functions.R` (`xtscc_iv`), `output/baseline/`, `docs/results_batch1.md` | git | Batch 1: exact lagged-GDP scaling, one-step IV cumulative multipliers with DK s.e., non-environmental comparison, response of total public spending. Finding: an environmental euro coincides with ~1.7–2.6 euros of other public spending; per euro of total spending the GDP multiplier is 1.0–1.4. | Done, to discuss |

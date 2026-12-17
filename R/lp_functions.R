@@ -83,3 +83,26 @@ xtscc <- function(d, y, x, m = 1, keep = x[1], time_fe = TRUE) {
 
 lp <- function(d, lhs, x, m, keep = x[1], H = 4)
   rbindlist(lapply(0:H, function(h) cbind(h = h, xtscc(d, paste0(lhs, h), x, m, keep))))
+
+# ---------------------------------------------------------------------------
+# One-step IV cumulative multiplier (Ramey & Zubairy 2018), panel version.
+#   y ~ x (endogenous), instrument z, controls w, country + year FE,
+#   Driscoll-Kraay s.e. (Bartlett, lag m). Just-identified.
+# Returns the multiplier, its s.e., and the first-stage robust F (= t^2 of the
+# instrument with DK s.e.; with one instrument this is the Olea-Pflueger effective F).
+xtscc_iv <- function(d, y, x, z, w, m = 5) {
+  dd <- na.omit(d[, unique(c("geo", "time", y, x, z, w)), with = FALSE])
+  W <- cbind(as.matrix(dd[, w, with = FALSE]), model.matrix(~ factor(time) + factor(geo), dd)[, -1])
+  q <- qr(cbind(1, W))
+  res <- function(v) qr.resid(q, v)
+  yt <- res(dd[[y]]); xt <- res(dd[[x]]); zt <- res(dd[[z]])
+  dk <- function(score) {            # long-run variance of sum_i score_it
+    ht <- as.numeric(rowsum(score, dd$time)); Tn <- length(ht); S <- sum(ht^2)
+    for (j in 1:min(m, Tn - 1)) S <- S + 2 * (1 - j / (m + 1)) * sum(ht[(j + 1):Tn] * ht[1:(Tn - j)])
+    S
+  }
+  zx <- sum(zt * xt); beta <- sum(zt * yt) / zx
+  se <- sqrt(dk(zt * (yt - xt * beta))) / abs(zx)
+  pi1 <- zx / sum(zt^2); se1 <- sqrt(dk(zt * (xt - zt * pi1))) / sum(zt^2)
+  data.table(mult = beta, se = se, F1 = (pi1 / se1)^2, N = nrow(dd), countries = uniqueN(dd$geo))
+}
